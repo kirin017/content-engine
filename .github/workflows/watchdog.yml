@@ -1,0 +1,41 @@
+# Báo lên Discord khi máy ở nhà không chạy tác vụ buổi sáng (máy tắt, ngủ, hoặc khởi động lại chờ đăng nhập).
+# Máy nhà ghi status/heartbeat.json rồi push mỗi lần chạy; workflow này kiểm tra lúc ~8:45 giờ Việt Nam.
+name: watchdog
+
+on:
+  schedule:
+    - cron: "45 1 * * *"   # 01:45 UTC = 08:45 Asia/Ho_Chi_Minh (GitHub có thể trễ vài chục phút)
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Gửi tin thử lên Discord dù nhịp tim bình thường"
+        type: boolean
+        default: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Kiểm tra nhịp tim
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TEST: ${{ inputs.test }}
+        run: |
+          today=$(TZ=Asia/Ho_Chi_Minh date +%F)
+          daily=$(jq -r '.daily // "chưa từng"' status/heartbeat.json 2>/dev/null || echo "chưa từng")
+          research=$(jq -r '.research // "chưa từng"' status/heartbeat.json 2>/dev/null || echo "chưa từng")
+          msg=""
+          [ "${daily:0:10}" != "$today" ] && msg+="• Tác vụ 8:00 (gửi bài + số liệu) chưa chạy. Lần cuối: ${daily}\n"
+          [ "${research:0:10}" != "$today" ] && msg+="• Research 7:00 chưa chạy. Lần cuối: ${research}\n"
+          if [ -z "$msg" ] && [ "$TEST" != "true" ]; then echo "OK: $daily / $research"; exit 0; fi
+          if [ -z "$msg" ]; then
+            title="🧪 Watchdog hoạt động"; desc="Nhịp tim hôm nay bình thường (daily ${daily}, research ${research})."; color=3120708
+          else
+            title="🚨 Máy nhà chưa chạy tác vụ sáng nay"
+            desc="${msg}\nCó thể máy đang tắt, đang ngủ, hoặc Windows vừa khởi động lại và đang chờ đăng nhập."; color=14692657
+          fi
+          jq -n --arg t "$title" --arg d "$(printf "$desc")" --argjson c "$color" \
+            '{embeds:[{title:$t,description:$d,color:$c}]}' \
+            | curl -sSf -H "Content-Type: application/json" -d @- "$WEBHOOK"

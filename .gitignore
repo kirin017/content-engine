@@ -1,0 +1,12 @@
+# Bí mật nằm ở ~/.tiktok-content (ngoài dự án); chặn thêm phòng khi có ai chép nhầm vào đây
+.env
+tokens.json
+.oauth_state
+
+# Ảnh dựng lại được từ specs/ bằng render_slides.py; chỉ giữ spec.json của các bài cũ
+slides/**/*.jpg
+slides/_failed/
+
+logs/
+__pycache__/
+

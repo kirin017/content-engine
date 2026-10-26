@@ -1,0 +1,17 @@
+{
+  "slug": "my-channel",
+  "name": "Tên kênh của bạn",
+  "handle": "@your.handle",
+  "audience": "Ai xem kênh: họ biết gì, chưa biết gì, đang gặp vấn đề gì",
+  "credit": "",
+  "series_themes": {"series1": "neon", "series2": "paper", "series3": "bold", "series5": "mint"},
+  "queue_order": ["series1", "series2", "series3"],
+  "research_series": "series5",
+  "research_themes": ["mint", "sunset", "neon", "paper", "bold", "terminal"],
+  "research_kickers": ["Tin mới", "Hỏi nhanh"],
+  "base_hashtag": "#HocCungMinh",
+  "md_kicker": "Bắt đầu",
+  "media_base": "https://YOUR_GITHUB_USER.github.io/YOUR_PAGES_REPO/slides/",
+  "pages_dir": "pages",
+  "secrets_dir": ""
+}

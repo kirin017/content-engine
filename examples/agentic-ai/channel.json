@@ -1,0 +1,17 @@
+{
+  "slug": "agentic-ai",
+  "name": "Agentic AI cho người Việt",
+  "handle": "@kirin.ver",
+  "audience": "Người Việt mới học hoặc mới chuyển sang làm AI agent: sinh viên IT, lập trình viên muốn đổi hướng",
+  "credit": "Nguồn tham khảo: L. Siagian, Agentic AI Engineer Roadmap (2026)",
+  "series_themes": {"series1": "neon", "series2": "paper", "series3": "bold", "series4": "terminal", "series5": "mint"},
+  "queue_order": ["series2", "series3", "series4", "series1"],
+  "research_series": "series5",
+  "research_themes": ["mint", "sunset", "neon", "paper", "bold", "terminal"],
+  "research_kickers": ["Bản tin AI", "Hỏi nhanh AI"],
+  "base_hashtag": "#HocAI",
+  "md_kicker": "Lộ trình 2026",
+  "media_base": "https://kirin017.github.io/tiktok-app/slides/",
+  "pages_dir": "tiktok-app-pages",
+  "secrets_dir": "~/.tiktok-content"
+}

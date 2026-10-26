@@ -1,0 +1,94 @@
+{
+  "slug": "series3-bai3",
+  "theme": "bold",
+  "layout": "center",
+  "title": "Temperature: vì sao hỏi AI hai lần ra hai đáp án",
+  "caption": "Temperature là gì mà hỏi AI hai lần lại ra hai đáp án? 🎲 Khác nhau có lúc là điều tốt, có lúc làm code báo lỗi. Cùng xem khi nào nên vặn lên, khi nào nên vặn xuống. Bạn từng thấy AI trả lời mỗi lần một kiểu ở việc gì?",
+  "hashtags": "#HocAI #Temperature #ChatGPT #PromptEngineering #AIChoNguoiMoi",
+  "slides": [
+    {
+      "template": "hero",
+      "icon": "🎲",
+      "kicker": "AI bằng ví dụ đời thường",
+      "headline": "Hỏi AI 2 lần, *ra 2 đáp án*?",
+      "subtitle": "AI không đổi ý đâu. Nó đang bốc thăm từng chữ."
+    },
+    {
+      "template": "chat",
+      "kicker": "Thử ngay mà xem",
+      "headline": "Cùng một câu, *hai lần hỏi*",
+      "messages": [
+        {
+          "from": "user",
+          "text": "Đặt tên cho quán cà phê nhỏ ở Đà Lạt"
+        },
+        {
+          "from": "ai",
+          "text": "Mây Lưng Đồi ☁️"
+        },
+        {
+          "sep": "↻ Bấm tạo lại"
+        },
+        {
+          "from": "ai",
+          "text": "Sương Sớm Coffee 🌫️"
+        }
+      ],
+      "note": "Đặt tên quán thì mỗi lần một kiểu lại *càng hay*."
+    },
+    {
+      "template": "chat",
+      "kicker": "Nhưng đổi sang việc này",
+      "headline": "Lần hai, *code báo lỗi*",
+      "messages": [
+        {
+          "from": "user",
+          "text": "Đọc hóa đơn, trả về tổng tiền dạng JSON"
+        },
+        {
+          "from": "ai",
+          "code": true,
+          "text": "{\"total\": 450000}"
+        },
+        {
+          "sep": "↻ Bấm tạo lại"
+        },
+        {
+          "from": "ai",
+          "text": "Dạ, tổng tiền là 450.000đ nhé!"
+        }
+      ],
+      "note": "Lần hai không còn là JSON, đoạn code chờ đọc nó *dừng ngay*."
+    },
+    {
+      "template": "listicle",
+      "kicker": "Vì sao lại thế?",
+      "headline": "Mỗi chữ là *một lần bốc thăm*",
+      "body": "AI viết từng chữ một, mỗi chữ bốc từ một hộp có sẵn xác suất. Temperature quyết định AI bốc liều tới đâu: thấp thì gần như luôn bốc chữ quen nhất, cao thì dám bốc cả chữ hiếm."
+    },
+    {
+      "template": "bignum",
+      "kicker": "Việc cần kết quả ổn định",
+      "number": "0.2",
+      "headline": "Mức nên dùng khi xuất JSON, *gọi tool*",
+      "body": "Cứ để temperature thấp, khoảng 0 đến 0.2. Thấp vẫn chưa chắc lần nào cũng giống hệt, nên kèm thêm schema (khuôn dữ liệu bắt buộc) cho chắc."
+    },
+    {
+      "template": "framework",
+      "parallel": true,
+      "kicker": "Chỉnh ở đâu?",
+      "headline": "Tùy bạn đang *dùng AI ở đâu*",
+      "nodes": [
+        "Tự viết code gọi API: thêm temperature=0.2",
+        "Google AI Studio, OpenAI Playground: kéo thanh trượt",
+        "App ChatGPT, Claude: không có nút chỉnh, hãy ghi rõ định dạng muốn nhận trong prompt"
+      ]
+    },
+    {
+      "template": "cta",
+      "kicker": "Nhớ một câu thôi",
+      "headline": "Nghĩ ý tưởng thì vặn lên, chạy thật thì *vặn xuống*",
+      "body": "Lần gần nhất AI trả lời mỗi lần một kiểu, bạn đang nhờ nó làm việc gì?"
+    }
+  ]
+}
